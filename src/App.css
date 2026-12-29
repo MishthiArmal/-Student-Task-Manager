@@ -1,0 +1,873 @@
+/* =========================================
+   STUDENT TASK MANAGER - PINK BUTTERFLY THEME
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #5a3d50;
+    background:
+        radial-gradient(circle at 10% 10%, #ffd6e7 0%, transparent 25%),
+        radial-gradient(circle at 90% 20%, #ead7ff 0%, transparent 25%),
+        radial-gradient(circle at 50% 100%, #ffddea 0%, transparent 30%),
+        #fff7fb;
+}
+
+
+/* =========================================
+   DECORATIVE BACKGROUND
+   ========================================= */
+
+body::before {
+    content: "🦋";
+    position: fixed;
+    top: 90px;
+    left: 4%;
+    font-size: 45px;
+    opacity: 0.65;
+    animation: butterflyFloat 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: "🦋";
+    position: fixed;
+    right: 5%;
+    bottom: 100px;
+    font-size: 50px;
+    opacity: 0.6;
+    animation: butterflyFloat 6s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes butterflyFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(8deg);
+    }
+}
+
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+nav {
+    position: relative;
+    z-index: 2;
+
+    padding: 35px 8%;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 224, 238, 0.95),
+            rgba(239, 220, 255, 0.95));
+
+    border-bottom: 2px solid #f5c8dc;
+
+    box-shadow:
+        0 8px 30px rgba(190, 110, 150, 0.15);
+}
+
+nav::before {
+    content: "🌸  🦋  ✨";
+    position: absolute;
+    right: 8%;
+    top: 18px;
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+nav::after {
+    content: "♡";
+    position: absolute;
+    left: 4%;
+    bottom: 10px;
+    font-size: 28px;
+    color: #e88eb5;
+}
+
+nav h1 {
+    margin: 0;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    color: #8d466b;
+
+    text-shadow:
+        2px 2px 10px rgba(221, 130, 170, 0.25);
+}
+
+nav p {
+    margin-top: 8px;
+    margin-bottom: 0;
+
+    color: #95677f;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   FORM CONTAINER
+   ========================================= */
+
+form {
+    position: relative;
+    z-index: 2;
+
+    width: 85%;
+    max-width: 1000px;
+
+    margin: 45px auto;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(255, 235, 245, 0.95));
+
+    border: 2px solid #f3c7da;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 40px rgba(192, 105, 145, 0.16),
+        inset 0 0 25px rgba(255, 210, 230, 0.35);
+
+    overflow: hidden;
+}
+
+
+/* Decorative flower inside form */
+
+form::before {
+    content: "🌷";
+    position: absolute;
+    right: 25px;
+    top: 18px;
+
+    font-size: 38px;
+    opacity: 0.75;
+
+    transform: rotate(12deg);
+}
+
+form::after {
+    content: "🦋";
+    position: absolute;
+    left: 25px;
+    bottom: 20px;
+
+    font-size: 32px;
+    opacity: 0.45;
+
+    animation: littleButterfly 4s ease-in-out infinite;
+}
+
+@keyframes littleButterfly {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+
+/* =========================================
+   FORM TITLE
+   ========================================= */
+
+form h2 {
+    width: auto;
+    margin: 0 0 25px 0;
+
+    font-size: 28px;
+
+    color: #9b4f75;
+}
+
+form h2::after {
+    content: " ✨";
+}
+
+
+/* =========================================
+   INPUTS
+   ========================================= */
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    margin-top: 4px;
+
+    border: 2px solid #f1cddd;
+
+    border-radius: 16px;
+
+    background: #fffafd;
+
+    color: #69485b;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 4px 12px rgba(210, 130, 165, 0.07);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #bd91a7;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+
+    border-color: #df8fb5;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px rgba(235, 156, 190, 0.15),
+        0 8px 20px rgba(205, 110, 150, 0.12);
+
+    transform: translateY(-2px);
+}
+
+form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   ADD TASK BUTTON
+   ========================================= */
+
+form button {
+    padding: 14px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background:
+        linear-gradient(135deg,
+            #e989b4,
+            #c984d9);
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(207, 116, 164, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+form button::before {
+    content: "💗 ";
+}
+
+form button:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 12px 28px rgba(207, 116, 164, 0.35);
+}
+
+
+/* =========================================
+   MY TASKS HEADING
+   ========================================= */
+
+h2 {
+    position: relative;
+    z-index: 2;
+
+    width: 85%;
+    max-width: 1000px;
+
+    margin: 45px auto 20px;
+
+    color: #914e71;
+
+    font-size: 30px;
+}
+
+h2::before {
+    content: "🌸 ";
+}
+
+
+/* =========================================
+   TASK CARD
+   ========================================= */
+
+.task-card {
+    position: relative;
+    z-index: 2;
+
+    width: 85%;
+    max-width: 1000px;
+
+    margin: 22px auto;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(145deg,
+            #ffffff,
+            #fff0f6);
+
+    border: 2px solid #f2cada;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 30px rgba(190, 105, 145, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    overflow: hidden;
+}
+
+
+/* Card decoration */
+
+.task-card::before {
+    content: "🦋";
+
+    position: absolute;
+
+    right: 22px;
+    top: 18px;
+
+    font-size: 30px;
+
+    opacity: 0.5;
+
+    transition: 0.3s ease;
+}
+
+.task-card::after {
+    content: "♡";
+
+    position: absolute;
+
+    left: 20px;
+    bottom: 10px;
+
+    color: #f0a6c5;
+
+    font-size: 25px;
+
+    opacity: 0.5;
+}
+
+.task-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #e7a2c0;
+
+    box-shadow:
+        0 18px 40px rgba(190, 105, 145, 0.20);
+}
+
+.task-card:hover::before {
+    transform: rotate(15deg) scale(1.2);
+}
+
+
+/* =========================================
+   TASK TITLE
+   ========================================= */
+
+.task-card h3 {
+    margin-top: 0;
+
+    color: #8f456c;
+
+    font-size: 25px;
+}
+
+.task-card p {
+    color: #76566a;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+}
+
+.task-card strong {
+    color: #9c5278;
+}
+
+
+/* =========================================
+   TASK BUTTONS
+   ========================================= */
+
+.task-card button {
+    margin-right: 10px;
+    margin-top: 10px;
+
+    padding: 10px 19px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Complete */
+
+.task-card button:first-of-type {
+    background: #f6c8dc;
+
+    color: #7e4160;
+}
+
+.task-card button:first-of-type:hover {
+    background: #e9a9c7;
+
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+/* Delete */
+
+.task-card button:last-of-type {
+    background: #f2d8e3;
+
+    color: #9c526e;
+}
+
+.task-card button:last-of-type:hover {
+    background: #df91ad;
+
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   WELCOME PAGE
+   ========================================= */
+
+.welcome-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    background:
+        radial-gradient(circle at 10% 20%,
+            rgba(255, 184, 214, 0.5),
+            transparent 28%),
+
+        radial-gradient(circle at 90% 15%,
+            rgba(216, 190, 255, 0.45),
+            transparent 28%),
+
+        radial-gradient(circle at 50% 100%,
+            rgba(255, 204, 225, 0.5),
+            transparent 35%),
+
+        #fff7fb;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+
+/* Intro butterflies */
+
+.welcome-page::before {
+    content: "🦋";
+    position: absolute;
+
+    left: 8%;
+    top: 12%;
+
+    font-size: 55px;
+
+    opacity: 0.6;
+
+    animation: welcomeButterfly 6s ease-in-out infinite;
+}
+
+.welcome-page::after {
+    content: "🦋";
+    position: absolute;
+
+    right: 10%;
+    bottom: 15%;
+
+    font-size: 60px;
+
+    opacity: 0.55;
+
+    animation: welcomeButterfly 7s ease-in-out infinite reverse;
+}
+
+@keyframes welcomeButterfly {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translate(20px, -30px) rotate(10deg);
+    }
+}
+
+
+/* =========================================
+   STORY CONTAINER
+   ========================================= */
+
+.story-container {
+    width: 100%;
+
+    max-width: 1100px;
+
+    min-height: 650px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 70px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.character-area {
+    width: 500px;
+    height: 500px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.story-character {
+    width: 100%;
+
+    max-width: 500px;
+    max-height: 500px;
+
+    object-fit: contain;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   CHARACTER ANIMATIONS
+   ========================================= */
+
+.scene-1 .story-character {
+    animation: sleepingMovement 3s ease-in-out infinite;
+}
+
+@keyframes sleepingMovement {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+.scene-2 .story-character {
+    animation: wakeUp 1s ease;
+}
+
+@keyframes wakeUp {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+.scene-3 .story-character,
+.scene-4 .story-character {
+    animation: thinkingMovement 3s ease-in-out infinite;
+}
+
+@keyframes thinkingMovement {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =========================================
+   STORY TEXT
+   ========================================= */
+
+.story-content {
+    width: 430px;
+
+    min-height: 350px;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.story-message {
+    animation: textAppear 0.8s ease;
+}
+
+.story-message h1 {
+    font-size: 45px;
+
+    line-height: 1.2;
+
+    color: #8f456c;
+}
+
+.story-message p {
+    font-size: 20px;
+
+    line-height: 1.6;
+
+    color: #76566a;
+}
+
+
+/* =========================================
+   STORY DECORATIONS
+   ========================================= */
+
+.sleeping-z {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    border-radius: 25px;
+
+    background: white;
+
+    color: #c66c98;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 8px 20px rgba(190, 105, 145, 0.12);
+}
+
+.thought-bubble {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px 20px;
+
+    background: white;
+
+    border: 2px solid #f0c9dc;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 25px rgba(190, 105, 145, 0.12);
+}
+
+.thought-bubble span {
+    color: #76566a;
+
+    font-size: 17px;
+
+    line-height: 1.4;
+}
+
+.idea-text {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    border-radius: 25px;
+
+    background: #fff0b8;
+
+    color: #c68124;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   START BUTTON
+   ========================================= */
+
+.start-button {
+    padding: 15px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(135deg,
+            #e989b4,
+            #bd7ed4);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(194, 110, 159, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 15px 35px rgba(194, 110, 159, 0.35);
+}
+
+
+/* =========================================
+   TEXT ANIMATION
+   ========================================= */
+
+@keyframes textAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .story-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .character-area {
+        width: 90vw;
+        height: 400px;
+    }
+
+    .story-content {
+        width: 90vw;
+
+        text-align: center;
+
+        justify-content: center;
+    }
+
+    .story-message h1 {
+        font-size: 35px;
+    }
+
+    nav h1 {
+        font-size: 28px;
+    }
+
+    nav::before {
+        display: none;
+    }
+
+    form,
+    .task-card,
+    h2 {
+        width: 92%;
+    }
+}

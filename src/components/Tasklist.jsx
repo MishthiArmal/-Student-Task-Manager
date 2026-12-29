@@ -1,4 +1,4 @@
-import TaskCard from "./TaskCard";
+import TaskCard from "./Taskcard";
 
 function TaskList({
     tasks,

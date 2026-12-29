@@ -5,8 +5,8 @@ import "./App.css";
 
 import Navbar from "./components/Navbar";
 import WelcomePage from "./components/WelcomePage";
-import TaskForm from "./components/TaskForm";
-import TaskList from "./components/TaskList";
+import TaskForm from "./components/Taskform";
+import TaskList from "./components/Tasklist";
 import About from "./components/About";
 
 function App() {

@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
-
-import Navbar from "./components/Navbar";
-import WelcomePage from "./components/WelcomePage";
+ import Navbar from "./components/navbar";
+import WelcomePage from "./components/welcomepage";
 import TaskForm from "./components/Taskform";
 import TaskList from "./components/Tasklist";
 import About from "./components/About";
